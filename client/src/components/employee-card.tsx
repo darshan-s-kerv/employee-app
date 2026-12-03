@@ -9,7 +9,7 @@ export const EmployeeCard = ({ employee, onView }: EmployeeCardProps) => {
 	return (
 		<div className="employee-card" onClick={() => onView(employee)}>
 			<h2>{employee.name}</h2>
-			<p>{employee.role}</p>
+			<span>{employee.role}</span>
 		</div>
 	)
 }

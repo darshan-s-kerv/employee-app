@@ -2,12 +2,13 @@
 	padding: 0;
 	margin: 0;
 	box-sizing: border-box;
+	font-family: sans-serif;
 }
 
 .employees-page {
 	display: flex;
 	flex-direction: column;
-	gap: 0.4em;
+	gap: 0.8em;
 	padding: 1em 0;
 	max-width: 50%;
 	margin: 0 auto;
@@ -20,7 +21,7 @@
 .employees-list {
 	display: flex;
 	flex-direction: column;
-	gap: 1em;
+	gap: 0.8em;
 }
 
 .employee-card {
@@ -28,12 +29,16 @@
 	padding: 0.6em;
 	border-radius: 0.4em;
 	cursor: pointer;
+
+	& span {
+		font-size: 0.8em;
+	}
 }
 
 .loading {
 	height: 100%;
 	width: 100%;
-	font-size: 1.4em;
+	font-size: 1.2em;
 	text-align: center;
 }
 
