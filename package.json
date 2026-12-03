@@ -3,6 +3,7 @@
 	"version": "1.0.0",
 	"scripts": {
 		"dev": "pnpm --recursive dev",
+		"build": "pnpm --recursive build",
 		"prepare": "husky",
 		"format": "prettier --write ."
 	},
