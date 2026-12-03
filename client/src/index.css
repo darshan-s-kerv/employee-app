@@ -3,3 +3,39 @@
 	margin: 0;
 	box-sizing: border-box;
 }
+
+.centered {
+	max-width: 50%;
+	margin: 0 auto;
+}
+
+.employees-page {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+	padding: 1em 0;
+}
+
+.employees-page h1 {
+	text-align: center;
+}
+
+.employees-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+}
+
+.employee-card {
+	background-color: antiquewhite;
+	padding: 0.6em;
+	border-radius: 0.4em;
+	cursor: pointer;
+}
+
+.loading {
+	height: 100%;
+	width: 100%;
+	font-size: 1.4em;
+	text-align: center;
+}

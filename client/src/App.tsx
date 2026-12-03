@@ -1,5 +1,7 @@
+import { EmployeePage } from './pages/employee-page'
+
 const App = () => {
-	return <div>App</div>
+	return <EmployeePage />
 }
 
 export default App

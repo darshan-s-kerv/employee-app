@@ -27,3 +27,11 @@ export const employees: Employee[] = [
 		role: 'DevOps Engineer'
 	}
 ]
+
+export function getEmployees(): Promise<Employee[]> {
+	return new Promise((resolve) => {
+		setTimeout(() => {
+			resolve(employees)
+		}, 2000)
+	})
+}
