@@ -4,16 +4,13 @@
 	box-sizing: border-box;
 }
 
-.centered {
-	max-width: 50%;
-	margin: 0 auto;
-}
-
 .employees-page {
 	display: flex;
 	flex-direction: column;
 	gap: 0.4em;
 	padding: 1em 0;
+	max-width: 50%;
+	margin: 0 auto;
 }
 
 .employees-page h1 {
@@ -38,4 +35,8 @@
 	width: 100%;
 	font-size: 1.4em;
 	text-align: center;
+}
+
+.employees-filter select {
+	padding: 0.4em;
 }
