@@ -3,7 +3,8 @@
 	"version": "1.0.0",
 	"scripts": {
 		"dev": "pnpm --recursive dev",
-		"prepare": "husky"
+		"prepare": "husky",
+		"format": "prettier --write ."
 	},
 	"keywords": [],
 	"author": "",
