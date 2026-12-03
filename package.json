@@ -1,19 +1,30 @@
 {
-  "name": "employee-app",
-  "version": "1.0.0",
-  "scripts": {
-    "dev": "pnpm --recursive dev"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.25.1",
-      "onFail": "download"
-    }
-  },
-  "packageManager": "pnpm@12.25.1",
-  "type": "module"
+	"name": "employee-app",
+	"version": "1.0.0",
+	"scripts": {
+		"dev": "pnpm --recursive dev",
+		"prepare": "husky"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.25.1",
+			"onFail": "download"
+		}
+	},
+	"lint-staged": {
+		"*.{js,ts,tsx,json,md}": [
+			"prettier --write"
+		]
+	},
+	"packageManager": "pnpm@12.25.1",
+	"type": "module",
+	"devDependencies": {
+		"husky": "^9.1.7",
+		"lint-staged": "^17.6.3",
+		"prettier": "^3.10.1"
+	}
 }
