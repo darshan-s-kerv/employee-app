@@ -1,6 +1,6 @@
+import { EmployeesFilter } from '@/components/employees-filter'
 import { EmployeesList } from '@/components/employees-list'
 import { Loading } from '@/components/loading'
-import { employeesListFilters } from '@/constants'
 import { getEmployees } from '@/data'
 import type { Employee, EmployeesListFilter } from '@/types'
 import { useEffect, useState } from 'react'
@@ -26,18 +26,7 @@ export const EmployeePage = () => {
 	return (
 		<div className="employees-page">
 			<h1>Employees</h1>
-			<div className="employees-filter">
-				<select
-					value={filter}
-					onChange={(e) => setFilter(e.target.value as EmployeesListFilter)}
-				>
-					{employeesListFilters.map((filter) => (
-						<option key={filter} value={filter}>
-							{filter}
-						</option>
-					))}
-				</select>
-			</div>
+			<EmployeesFilter filter={filter} onFilterChange={setFilter} />
 			<div>
 				{loading ? (
 					<Loading />
