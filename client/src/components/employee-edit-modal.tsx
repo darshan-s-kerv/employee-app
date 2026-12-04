@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { Employee } from '@/types'
+import { ControlledForm } from './controlled-form'
+import { UncontrolledForm } from './uncontrolled-form'
 
 interface EmployeeDetailsModalProps {
 	employee: Employee
@@ -8,6 +10,7 @@ interface EmployeeDetailsModalProps {
 
 export const EmployeeEditModal = ({ employee, onClose }: EmployeeDetailsModalProps) => {
 	const nameInputRef = useRef<HTMLInputElement>(null)
+	const form = new URLSearchParams(window.location.search).get('form')
 
 	useEffect(() => {
 		nameInputRef.current?.focus()
@@ -29,7 +32,7 @@ export const EmployeeEditModal = ({ employee, onClose }: EmployeeDetailsModalPro
 			>
 				<div className="flex items-center justify-between">
 					<h2 id="employee-details-title" className="text-lg font-semibold">
-						Employee details
+						Edit employee
 					</h2>
 					<button
 						type="button"
@@ -39,23 +42,13 @@ export const EmployeeEditModal = ({ employee, onClose }: EmployeeDetailsModalPro
 						X
 					</button>
 				</div>
-				<div className="">
-					<label htmlFor="employee-name" className="mb-1 block text-sm font-medium">
-						Name
-					</label>
-					<input
-						ref={nameInputRef}
-						id="employee-name"
-						type="text"
-						value={employee.name}
-						readOnly
-						className="w-full rounded border border-border bg-background px-3 py-2"
-					/>
+				<div>
+					{form === 'uncontrolled' ? (
+						<UncontrolledForm employee={employee} nameInputRef={nameInputRef} />
+					) : (
+						<ControlledForm employee={employee} nameInputRef={nameInputRef} />
+					)}
 				</div>
-				<p>
-					<span className="font-medium">Role: </span>
-					{employee.role}
-				</p>
 			</div>
 		</div>
 	)
