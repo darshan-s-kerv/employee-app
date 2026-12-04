@@ -2,7 +2,7 @@ import { EmployeeCard } from './employee-card'
 import { EMPLOYEE_ROLES } from '@/constants'
 import type { Employee } from '@/types'
 import { Loading } from './loading'
-import { useEffect, useReducer, useState } from 'react'
+import { useCallback, useEffect, useReducer, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { EmployeeEditModal } from './employee-edit-modal'
 import { useDisclosure } from '@/hooks/useDisclosure'
@@ -45,11 +45,14 @@ export const EmployeesList = ({
 		return () => clearTimeout(timeoutId)
 	}, [saveStatus])
 
-	function onView(employee: Employee) {
-		setEditingEmployee(employee)
-		onOpen()
-		dispatchSaveStatus('reset')
-	}
+	const onSelect = useCallback(
+		(employee: Employee) => {
+			setEditingEmployee(employee)
+			onOpen()
+			dispatchSaveStatus('reset')
+		},
+		[onOpen]
+	)
 
 	function onModalClose() {
 		onClose()
@@ -91,7 +94,7 @@ export const EmployeesList = ({
 			) : (
 				<div className="grid grid-cols-2 gap-4">
 					{employees.map((employee) => (
-						<EmployeeCard key={employee.id} employee={employee} onView={onView} />
+						<EmployeeCard key={employee.id} employee={employee} onSelect={onSelect} />
 					))}
 				</div>
 			)}

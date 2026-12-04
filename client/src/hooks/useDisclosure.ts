@@ -1,19 +1,19 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 
 export const useDisclosure = (initialState = false) => {
 	const [isOpen, setIsOpen] = useState(initialState)
 
-	function onOpen() {
+	const onOpen = useCallback(() => {
 		setIsOpen(true)
-	}
+	}, [])
 
-	function onClose() {
+	const onClose = useCallback(() => {
 		setIsOpen(false)
-	}
+	}, [])
 
-	function onToggle() {
+	const onToggle = useCallback(() => {
 		setIsOpen((currentState) => !currentState)
-	}
+	}, [])
 
 	return { isOpen, onOpen, onClose, onToggle }
 }

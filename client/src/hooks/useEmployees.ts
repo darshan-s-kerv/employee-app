@@ -1,6 +1,6 @@
 import { getEmployees } from '@/data'
 import type { Employee, EmployeesListFilter } from '@/types'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 export const useEmployees = () => {
 	const [employees, setEmployees] = useState<Employee[]>([])
@@ -25,12 +25,16 @@ export const useEmployees = () => {
 		return () => clearTimeout(timeoutId)
 	}, [search])
 
-	const filteredEmployees = employees.filter((employee) => {
-		const matchesFilter = filter === 'All' || employee.role === filter
-		const matchesSearch = employee.name.toLowerCase().includes(debouncedSearch.trim().toLowerCase())
+	const filteredEmployees = useMemo(() => {
+		const normalizedSearch = debouncedSearch.trim().toLowerCase()
 
-		return matchesFilter && matchesSearch
-	})
+		return employees.filter((employee) => {
+			const matchesFilter = filter === 'All' || employee.role === filter
+			const matchesSearch = employee.name.toLowerCase().includes(normalizedSearch)
+
+			return matchesFilter && matchesSearch
+		})
+	}, [employees, filter, debouncedSearch])
 
 	function updateEmployee(updatedEmployee: Employee) {
 		setEmployees((currentEmployees) =>
