@@ -1,4 +1,4 @@
-import { employeesListFilters } from '@/constants'
+import { EMPLOYEES_LIST_FILTERS } from '@/constants'
 import type { EmployeesListFilter } from '@/types'
 
 interface EmployeesFilterProps {
@@ -16,7 +16,7 @@ export const EmployeesFilter = ({
 				value={filter}
 				onChange={(e) => onFilterChange(e.target.value as EmployeesListFilter)}
 			>
-				{employeesListFilters.map((filter) => (
+				{EMPLOYEES_LIST_FILTERS.map((filter) => (
 					<option key={filter} value={filter}>
 						{filter}
 					</option>

@@ -1,3 +1,3 @@
-export const employeeRoles = ['Developer', 'Tester'] as const
+export const EMPLOYEE_ROLES = ['Developer', 'Tester'] as const
 
-export const employeesListFilters = ['All', ...employeeRoles] as const
+export const EMPLOYEES_LIST_FILTERS = ['All', ...EMPLOYEE_ROLES] as const

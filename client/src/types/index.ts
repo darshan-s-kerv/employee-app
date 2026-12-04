@@ -1,4 +1,4 @@
-import type { employeeRoles, employeesListFilters } from '@/constants'
+import type { EMPLOYEE_ROLES, EMPLOYEES_LIST_FILTERS } from '@/constants'
 
 export type Employee = {
 	id: string
@@ -6,6 +6,6 @@ export type Employee = {
 	role: EmployeeRole
 }
 
-export type EmployeeRole = (typeof employeeRoles)[number]
+export type EmployeeRole = (typeof EMPLOYEE_ROLES)[number]
 
-export type EmployeesListFilter = (typeof employeesListFilters)[number]
+export type EmployeesListFilter = (typeof EMPLOYEES_LIST_FILTERS)[number]
