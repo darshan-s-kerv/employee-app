@@ -1,7 +1,6 @@
 import { EmployeesFilter } from '@/components/employees-filter'
 import { EmployeesList } from '@/components/employees-list'
 import { EmployeesSearch } from '@/components/employees-search'
-import { Loading } from '@/components/loading'
 import { ModeToggle } from '@/components/theme-toggle'
 import { useEmployees } from '@/hooks/useEmployees'
 
@@ -29,21 +28,11 @@ export const EmployeePage = () => {
 						<EmployeesSearch search={search} onSearchChange={setSearch} />
 						<EmployeesFilter filter={filter} onFilterChange={setFilter} />
 					</div>
-					<div>
-						{loading ? (
-							<Loading />
-						) : error ? (
-							<p role="alert" className="text-sm text-destructive">
-								{error}
-							</p>
-						) : employees.length === 0 ? (
-							<p className="text-sm text-foreground text-center">
-								No employees!
-							</p>
-						) : (
-							<EmployeesList employees={employees} />
-						)}
-					</div>
+					<EmployeesList
+						employees={employees}
+						loading={loading}
+						error={error}
+					/>
 				</div>
 			</main>
 		</>
