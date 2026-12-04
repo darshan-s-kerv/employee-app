@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type { ChangeEvent } from 'react'
 import type { Employee } from '@/types'
 import { ControlledForm } from './controlled-form'
 import { UncontrolledForm } from './uncontrolled-form'
@@ -6,9 +7,14 @@ import { UncontrolledForm } from './uncontrolled-form'
 interface EmployeeDetailsModalProps {
 	employee: Employee
 	onClose: () => void
+	onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
 }
 
-export const EmployeeEditModal = ({ employee, onClose }: EmployeeDetailsModalProps) => {
+export const EmployeeEditModal = ({
+	employee,
+	onClose,
+	onInputChange
+}: EmployeeDetailsModalProps) => {
 	const nameInputRef = useRef<HTMLInputElement>(null)
 	const form = new URLSearchParams(window.location.search).get('form')
 
@@ -46,7 +52,11 @@ export const EmployeeEditModal = ({ employee, onClose }: EmployeeDetailsModalPro
 					{form === 'uncontrolled' ? (
 						<UncontrolledForm employee={employee} nameInputRef={nameInputRef} />
 					) : (
-						<ControlledForm employee={employee} nameInputRef={nameInputRef} />
+						<ControlledForm
+							employee={employee}
+							nameInputRef={nameInputRef}
+							onInputChange={onInputChange}
+						/>
 					)}
 				</div>
 			</div>

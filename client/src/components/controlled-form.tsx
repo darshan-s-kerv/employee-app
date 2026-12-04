@@ -1,17 +1,14 @@
-import { useState } from 'react'
-import type { Ref } from 'react'
+import type { ChangeEvent, Ref } from 'react'
 import { EMPLOYEE_ROLES } from '@/constants'
-import type { Employee, EmployeeRole } from '@/types'
+import type { Employee } from '@/types'
 
 interface ControlledFormProps {
 	employee: Employee
 	nameInputRef: Ref<HTMLInputElement>
+	onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
 }
 
-export const ControlledForm = ({ employee, nameInputRef }: ControlledFormProps) => {
-	const [name, setName] = useState(employee.name)
-	const [role, setRole] = useState<EmployeeRole>(employee.role)
-
+export const ControlledForm = ({ employee, nameInputRef, onInputChange }: ControlledFormProps) => {
 	return (
 		<form onSubmit={(event) => event.preventDefault()} className="space-y-4">
 			<div>
@@ -21,9 +18,10 @@ export const ControlledForm = ({ employee, nameInputRef }: ControlledFormProps) 
 				<input
 					ref={nameInputRef}
 					id="employee-name"
+					name="name"
 					type="text"
-					value={name}
-					onChange={(event) => setName(event.target.value)}
+					value={employee.name}
+					onChange={onInputChange}
 					className="w-full rounded border border-border bg-background px-3 py-2"
 				/>
 			</div>
@@ -33,8 +31,9 @@ export const ControlledForm = ({ employee, nameInputRef }: ControlledFormProps) 
 				</label>
 				<select
 					id="employee-role"
-					value={role}
-					onChange={(event) => setRole(event.target.value as EmployeeRole)}
+					name="role"
+					value={employee.role}
+					onChange={onInputChange}
 					className="w-full rounded border border-border bg-background px-3 py-2"
 				>
 					{EMPLOYEE_ROLES.map((employeeRole) => (

@@ -1,7 +1,9 @@
 import { EmployeeCard } from './employee-card'
+import { EMPLOYEE_ROLES } from '@/constants'
 import type { Employee } from '@/types'
 import { Loading } from './loading'
 import { useState } from 'react'
+import type { ChangeEvent } from 'react'
 import { EmployeeEditModal } from './employee-edit-modal'
 
 interface EmployeesListProps {
@@ -21,6 +23,20 @@ export const EmployeesList = ({ employees, loading, error }: EmployeesListProps)
 		setEditingEmployee(null)
 	}
 
+	function onInputChange(event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
+		const { name, value } = event.currentTarget
+
+		setEditingEmployee((currentEmployee) => {
+			if (!currentEmployee) return currentEmployee
+			if (name === 'name') return { ...currentEmployee, name: value }
+			if (name === 'role') {
+				const role = EMPLOYEE_ROLES.find((employeeRole) => employeeRole === value)
+				if (role) return { ...currentEmployee, role }
+			}
+			return currentEmployee
+		})
+	}
+
 	return (
 		<div>
 			{loading ? (
@@ -38,7 +54,13 @@ export const EmployeesList = ({ employees, loading, error }: EmployeesListProps)
 					))}
 				</div>
 			)}
-			{editingEmployee && <EmployeeEditModal employee={editingEmployee} onClose={onModalClose} />}
+			{editingEmployee && (
+				<EmployeeEditModal
+					employee={editingEmployee}
+					onClose={onModalClose}
+					onInputChange={onInputChange}
+				/>
+			)}
 		</div>
 	)
 }

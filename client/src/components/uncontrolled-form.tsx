@@ -17,6 +17,7 @@ export const UncontrolledForm = ({ employee, nameInputRef }: UncontrolledFormPro
 				<input
 					ref={nameInputRef}
 					id="employee-name"
+					name="name"
 					type="text"
 					defaultValue={employee.name}
 					className="w-full rounded border border-border bg-background px-3 py-2"
@@ -28,6 +29,7 @@ export const UncontrolledForm = ({ employee, nameInputRef }: UncontrolledFormPro
 				</label>
 				<select
 					id="employee-role"
+					name="role"
 					defaultValue={employee.role}
 					className="w-full rounded border border-border bg-background px-3 py-2"
 				>
