@@ -14,7 +14,7 @@ export const EmployeePage = () => {
 				{loading ? (
 					<Loading />
 				) : error ? (
-					<div>{error}</div>
+					<div className="error-message">{error}</div>
 				) : employees.length === 0 ? (
 					<div>No employees</div>
 				) : (

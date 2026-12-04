@@ -1,13 +1,15 @@
 import { employeesListFilters } from '@/constants'
 import type { EmployeesListFilter } from '@/types'
 
+interface EmployeesFilterProps {
+	filter: EmployeesListFilter
+	onFilterChange: (filter: EmployeesListFilter) => void
+}
+
 export const EmployeesFilter = ({
 	filter,
 	onFilterChange
-}: {
-	filter: EmployeesListFilter
-	onFilterChange: (filter: EmployeesListFilter) => void
-}) => {
+}: EmployeesFilterProps) => {
 	return (
 		<div className="employees-filter">
 			<select

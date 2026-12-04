@@ -38,10 +38,15 @@
 .loading {
 	height: 100%;
 	width: 100%;
-	font-size: 1.2em;
+	font-size: 1em;
 	text-align: center;
 }
 
 .employees-filter select {
 	padding: 0.4em;
+}
+
+.error-message {
+	color: red;
+	text-align: center;
 }
