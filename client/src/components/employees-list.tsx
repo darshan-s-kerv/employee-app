@@ -5,6 +5,7 @@ import { Loading } from './loading'
 import { useEffect, useReducer, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { EmployeeEditModal } from './employee-edit-modal'
+import { useDisclosure } from '@/hooks/useDisclosure'
 
 type SaveStatus = 'idle' | 'saving' | 'saved'
 type SaveStatusAction = 'start' | 'complete' | 'reset'
@@ -35,6 +36,7 @@ export const EmployeesList = ({
 }: EmployeesListProps) => {
 	const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null)
 	const [saveStatus, dispatchSaveStatus] = useReducer(saveStatusReducer, 'idle')
+	const { isOpen, onOpen, onClose } = useDisclosure()
 
 	useEffect(() => {
 		if (saveStatus !== 'saving') return
@@ -45,10 +47,12 @@ export const EmployeesList = ({
 
 	function onView(employee: Employee) {
 		setEditingEmployee(employee)
+		onOpen()
 		dispatchSaveStatus('reset')
 	}
 
 	function onModalClose() {
+		onClose()
 		setEditingEmployee(null)
 		dispatchSaveStatus('reset')
 	}
@@ -91,7 +95,7 @@ export const EmployeesList = ({
 					))}
 				</div>
 			)}
-			{editingEmployee && (
+			{isOpen && editingEmployee && (
 				<EmployeeEditModal
 					employee={editingEmployee}
 					onClose={onModalClose}
