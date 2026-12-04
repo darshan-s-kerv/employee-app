@@ -4,5 +4,6 @@
 	"semi": false,
 	"singleQuote": true,
 	"trailingComma": "none",
-	"endOfLine": "lf"
+	"endOfLine": "lf",
+	"printWidth": 100
 }

@@ -1,6 +1,8 @@
 import { EmployeeCard } from './employee-card'
 import type { Employee } from '@/types'
 import { Loading } from './loading'
+import { useState } from 'react'
+import { EmployeeEditModal } from './employee-edit-modal'
 
 interface EmployeesListProps {
 	employees: Employee[]
@@ -8,13 +10,15 @@ interface EmployeesListProps {
 	error: string | null
 }
 
-export const EmployeesList = ({
-	employees,
-	loading,
-	error
-}: EmployeesListProps) => {
+export const EmployeesList = ({ employees, loading, error }: EmployeesListProps) => {
+	const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null)
+
 	function onView(employee: Employee) {
-		alert(`Name: ${employee.name}, Role: ${employee.role}`)
+		setEditingEmployee(employee)
+	}
+
+	function onModalClose() {
+		setEditingEmployee(null)
 	}
 
 	return (
@@ -30,14 +34,11 @@ export const EmployeesList = ({
 			) : (
 				<div className="grid grid-cols-2 gap-4">
 					{employees.map((employee) => (
-						<EmployeeCard
-							key={employee.id}
-							employee={employee}
-							onView={onView}
-						/>
+						<EmployeeCard key={employee.id} employee={employee} onView={onView} />
 					))}
 				</div>
 			)}
+			{editingEmployee && <EmployeeEditModal employee={editingEmployee} onClose={onModalClose} />}
 		</div>
 	)
 }
