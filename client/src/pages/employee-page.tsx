@@ -1,27 +1,10 @@
 import { EmployeesFilter } from '@/components/employees-filter'
 import { EmployeesList } from '@/components/employees-list'
 import { Loading } from '@/components/loading'
-import { getEmployees } from '@/data'
-import type { Employee, EmployeesListFilter } from '@/types'
-import { useEffect, useState } from 'react'
+import { useEmployees } from '@/hooks/useEmployees'
 
 export const EmployeePage = () => {
-	const [employees, setEmployees] = useState<Employee[]>([])
-	const [loading, setLoading] = useState(true)
-	const [error, setError] = useState<string | null>(null)
-	const [filter, setFilter] = useState<EmployeesListFilter>('All')
-
-	useEffect(() => {
-		getEmployees()
-			.then(setEmployees)
-			.catch(() => setError('Failed to load employees'))
-			.finally(() => setLoading(false))
-	}, [])
-
-	const filteredEmployees =
-		filter === 'All'
-			? employees
-			: employees.filter((employee) => employee.role === filter)
+	const { employees, loading, error, filter, setFilter } = useEmployees()
 
 	return (
 		<div className="employees-page">
@@ -32,10 +15,10 @@ export const EmployeePage = () => {
 					<Loading />
 				) : error ? (
 					<div>{error}</div>
-				) : filteredEmployees.length === 0 ? (
+				) : employees.length === 0 ? (
 					<div>No employees</div>
 				) : (
-					<EmployeesList employees={filteredEmployees} />
+					<EmployeesList employees={employees} />
 				)}
 			</div>
 		</div>
