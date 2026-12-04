@@ -1,5 +1,6 @@
 import { EmployeesFilter } from '@/components/employees-filter'
 import { EmployeesList } from '@/components/employees-list'
+import { EmployeesSearch } from '@/components/employees-search'
 import { Loading } from '@/components/loading'
 import { ModeToggle } from '@/components/theme-toggle'
 import { useEmployees } from '@/hooks/useEmployees'
@@ -16,14 +17,18 @@ const Header = () => {
 }
 
 export const EmployeePage = () => {
-	const { employees, loading, error, filter, setFilter } = useEmployees()
+	const { employees, loading, error, filter, setFilter, search, setSearch } =
+		useEmployees()
 
 	return (
 		<>
 			<Header />
 			<main className="bg-background">
 				<div className="mx-auto max-w-3xl py-4 flex flex-col gap-4">
-					<EmployeesFilter filter={filter} onFilterChange={setFilter} />
+					<div className="flex gap-3">
+						<EmployeesSearch search={search} onSearchChange={setSearch} />
+						<EmployeesFilter filter={filter} onFilterChange={setFilter} />
+					</div>
 					<div>
 						{loading ? (
 							<Loading />

@@ -7,6 +7,8 @@ export const useEmployees = () => {
 	const [loading, setLoading] = useState(true)
 	const [error, setError] = useState<string | null>(null)
 	const [filter, setFilter] = useState<EmployeesListFilter>('All')
+	const [search, setSearch] = useState('')
+	const [debouncedSearch, setDebouncedSearch] = useState('')
 
 	useEffect(() => {
 		getEmployees()
@@ -15,10 +17,30 @@ export const useEmployees = () => {
 			.finally(() => setLoading(false))
 	}, [])
 
-	const filteredEmployees =
-		filter === 'All'
-			? employees
-			: employees.filter((employee) => employee.role === filter)
+	useEffect(() => {
+		const timeoutId = setTimeout(() => {
+			setDebouncedSearch(search)
+		}, 300)
 
-	return { employees: filteredEmployees, loading, error, filter, setFilter }
+		return () => window.clearTimeout(timeoutId)
+	}, [search])
+
+	const filteredEmployees = employees.filter((employee) => {
+		const matchesFilter = filter === 'All' || employee.role === filter
+		const matchesSearch = employee.name
+			.toLowerCase()
+			.includes(debouncedSearch.trim().toLowerCase())
+
+		return matchesFilter && matchesSearch
+	})
+
+	return {
+		employees: filteredEmployees,
+		loading,
+		error,
+		filter,
+		setFilter,
+		search,
+		setSearch
+	}
 }
