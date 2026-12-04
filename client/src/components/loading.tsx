@@ -1,3 +1,7 @@
 export const Loading = () => {
-	return <div className="loading">Loading...</div>
+	return (
+		<p role="status" className="text-sm text-gray-600">
+			Loading...
+		</p>
+	)
 }

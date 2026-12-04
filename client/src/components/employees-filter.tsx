@@ -11,8 +11,9 @@ export const EmployeesFilter = ({
 	onFilterChange
 }: EmployeesFilterProps) => {
 	return (
-		<div className="employees-filter">
+		<label className="flex items-center gap-2 text-sm">
 			<select
+				className="rounded border border-gray-400 bg-white px-3 py-2"
 				value={filter}
 				onChange={(e) => onFilterChange(e.target.value as EmployeesListFilter)}
 			>
@@ -22,6 +23,6 @@ export const EmployeesFilter = ({
 					</option>
 				))}
 			</select>
-		</div>
+		</label>
 	)
 }

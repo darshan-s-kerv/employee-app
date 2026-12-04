@@ -11,7 +11,7 @@ export const EmployeesList = ({ employees }: EmployeesListProps) => {
 	}
 
 	return (
-		<div className="employees-list">
+		<div className="grid gap-3 sm:grid-cols-2">
 			{employees.map((employee) => (
 				<EmployeeCard key={employee.id} employee={employee} onView={onView} />
 			))}

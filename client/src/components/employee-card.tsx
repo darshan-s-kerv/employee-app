@@ -7,9 +7,13 @@ interface EmployeeCardProps {
 
 export const EmployeeCard = ({ employee, onView }: EmployeeCardProps) => {
 	return (
-		<div className="employee-card" onClick={() => onView(employee)}>
-			<h2>{employee.name}</h2>
-			<span>{employee.role}</span>
-		</div>
+		<button
+			type="button"
+			onClick={() => onView(employee)}
+			className="w-full cursor-pointer rounded border border-gray-200 bg-white p-4 text-left hover:bg-gray-50"
+		>
+			<span className="block font-semibold">{employee.name}</span>
+			<span className="text-sm text-gray-600">{employee.role}</span>
+		</button>
 	)
 }
