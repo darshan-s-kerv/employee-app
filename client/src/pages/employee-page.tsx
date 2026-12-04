@@ -16,7 +16,7 @@ const Header = () => {
 }
 
 export const EmployeePage = () => {
-	const { employees, loading, error, filter, setFilter, search, setSearch } =
+	const { employees, updateEmployee, loading, error, filter, setFilter, search, setSearch } =
 		useEmployees()
 
 	return (
@@ -30,6 +30,7 @@ export const EmployeePage = () => {
 					</div>
 					<EmployeesList
 						employees={employees}
+						onEmployeeUpdate={updateEmployee}
 						loading={loading}
 						error={error}
 					/>

@@ -22,20 +22,27 @@ export const useEmployees = () => {
 			setDebouncedSearch(search)
 		}, 300)
 
-		return () => window.clearTimeout(timeoutId)
+		return () => clearTimeout(timeoutId)
 	}, [search])
 
 	const filteredEmployees = employees.filter((employee) => {
 		const matchesFilter = filter === 'All' || employee.role === filter
-		const matchesSearch = employee.name
-			.toLowerCase()
-			.includes(debouncedSearch.trim().toLowerCase())
+		const matchesSearch = employee.name.toLowerCase().includes(debouncedSearch.trim().toLowerCase())
 
 		return matchesFilter && matchesSearch
 	})
 
+	function updateEmployee(updatedEmployee: Employee) {
+		setEmployees((currentEmployees) =>
+			currentEmployees.map((employee) =>
+				employee.id === updatedEmployee.id ? updatedEmployee : employee
+			)
+		)
+	}
+
 	return {
 		employees: filteredEmployees,
+		updateEmployee,
 		loading,
 		error,
 		filter,

@@ -8,12 +8,16 @@ interface EmployeeDetailsModalProps {
 	employee: Employee
 	onClose: () => void
 	onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
+	onSave: (employee: Employee) => void
+	saveStatus: 'idle' | 'saving' | 'saved'
 }
 
 export const EmployeeEditModal = ({
 	employee,
 	onClose,
-	onInputChange
+	onInputChange,
+	onSave,
+	saveStatus
 }: EmployeeDetailsModalProps) => {
 	const nameInputRef = useRef<HTMLInputElement>(null)
 	const form = new URLSearchParams(window.location.search).get('form')
@@ -50,12 +54,19 @@ export const EmployeeEditModal = ({
 				</div>
 				<div>
 					{form === 'uncontrolled' ? (
-						<UncontrolledForm employee={employee} nameInputRef={nameInputRef} />
+						<UncontrolledForm
+							employee={employee}
+							nameInputRef={nameInputRef}
+							onSave={onSave}
+							saveStatus={saveStatus}
+						/>
 					) : (
 						<ControlledForm
 							employee={employee}
 							nameInputRef={nameInputRef}
 							onInputChange={onInputChange}
+							onSave={onSave}
+							saveStatus={saveStatus}
 						/>
 					)}
 				</div>

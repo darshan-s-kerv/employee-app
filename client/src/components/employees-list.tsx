@@ -2,28 +2,59 @@ import { EmployeeCard } from './employee-card'
 import { EMPLOYEE_ROLES } from '@/constants'
 import type { Employee } from '@/types'
 import { Loading } from './loading'
-import { useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { EmployeeEditModal } from './employee-edit-modal'
 
+type SaveStatus = 'idle' | 'saving' | 'saved'
+type SaveStatusAction = 'start' | 'complete' | 'reset'
+
+function saveStatusReducer(status: SaveStatus, action: SaveStatusAction): SaveStatus {
+	switch (action) {
+		case 'start':
+			return 'saving'
+		case 'complete':
+			return status === 'saving' ? 'saved' : status
+		case 'reset':
+			return 'idle'
+	}
+}
+
 interface EmployeesListProps {
 	employees: Employee[]
+	onEmployeeUpdate: (employee: Employee) => void
 	loading: boolean
 	error: string | null
 }
 
-export const EmployeesList = ({ employees, loading, error }: EmployeesListProps) => {
+export const EmployeesList = ({
+	employees,
+	onEmployeeUpdate,
+	loading,
+	error
+}: EmployeesListProps) => {
 	const [editingEmployee, setEditingEmployee] = useState<Employee | null>(null)
+	const [saveStatus, dispatchSaveStatus] = useReducer(saveStatusReducer, 'idle')
+
+	useEffect(() => {
+		if (saveStatus !== 'saving') return
+
+		const timeoutId = setTimeout(() => dispatchSaveStatus('complete'), 1000)
+		return () => clearTimeout(timeoutId)
+	}, [saveStatus])
 
 	function onView(employee: Employee) {
 		setEditingEmployee(employee)
+		dispatchSaveStatus('reset')
 	}
 
 	function onModalClose() {
 		setEditingEmployee(null)
+		dispatchSaveStatus('reset')
 	}
 
 	function onInputChange(event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
+		dispatchSaveStatus('reset')
 		const { name, value } = event.currentTarget
 
 		setEditingEmployee((currentEmployee) => {
@@ -35,6 +66,12 @@ export const EmployeesList = ({ employees, loading, error }: EmployeesListProps)
 			}
 			return currentEmployee
 		})
+	}
+
+	function onSave(employee: Employee) {
+		onEmployeeUpdate(employee)
+		setEditingEmployee(employee)
+		dispatchSaveStatus('start')
 	}
 
 	return (
@@ -59,6 +96,8 @@ export const EmployeesList = ({ employees, loading, error }: EmployeesListProps)
 					employee={editingEmployee}
 					onClose={onModalClose}
 					onInputChange={onInputChange}
+					onSave={onSave}
+					saveStatus={saveStatus}
 				/>
 			)}
 		</div>

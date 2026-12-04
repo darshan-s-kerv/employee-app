@@ -6,11 +6,25 @@ interface ControlledFormProps {
 	employee: Employee
 	nameInputRef: Ref<HTMLInputElement>
 	onInputChange: (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
+	onSave: (employee: Employee) => void
+	saveStatus: 'idle' | 'saving' | 'saved'
 }
 
-export const ControlledForm = ({ employee, nameInputRef, onInputChange }: ControlledFormProps) => {
+export const ControlledForm = ({
+	employee,
+	nameInputRef,
+	onInputChange,
+	onSave,
+	saveStatus
+}: ControlledFormProps) => {
 	return (
-		<form onSubmit={(event) => event.preventDefault()} className="space-y-4">
+		<form
+			onSubmit={(event) => {
+				event.preventDefault()
+				onSave(employee)
+			}}
+			className="space-y-4"
+		>
 			<div>
 				<label htmlFor="employee-name" className="mb-1 block text-sm font-medium">
 					Name
@@ -20,6 +34,7 @@ export const ControlledForm = ({ employee, nameInputRef, onInputChange }: Contro
 					id="employee-name"
 					name="name"
 					type="text"
+					required
 					value={employee.name}
 					onChange={onInputChange}
 					className="w-full rounded border border-border bg-background px-3 py-2"
@@ -42,6 +57,15 @@ export const ControlledForm = ({ employee, nameInputRef, onInputChange }: Contro
 						</option>
 					))}
 				</select>
+			</div>
+			<div>
+				<button
+					type="submit"
+					disabled={saveStatus === 'saving'}
+					className="rounded border border-border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+				>
+					{saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved' : 'Save'}
+				</button>
 			</div>
 		</form>
 	)

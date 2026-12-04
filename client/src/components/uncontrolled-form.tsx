@@ -5,11 +5,29 @@ import type { Employee } from '@/types'
 interface UncontrolledFormProps {
 	employee: Employee
 	nameInputRef: Ref<HTMLInputElement>
+	onSave: (employee: Employee) => void
+	saveStatus: 'idle' | 'saving' | 'saved'
 }
 
-export const UncontrolledForm = ({ employee, nameInputRef }: UncontrolledFormProps) => {
+export const UncontrolledForm = ({
+	employee,
+	nameInputRef,
+	onSave,
+	saveStatus
+}: UncontrolledFormProps) => {
 	return (
-		<form onSubmit={(event) => event.preventDefault()} className="space-y-4">
+		<form
+			onSubmit={(event) => {
+				event.preventDefault()
+				const formData = new FormData(event.currentTarget)
+				const name = formData.get('name')
+				const role = EMPLOYEE_ROLES.find((employeeRole) => employeeRole === formData.get('role'))
+
+				if (typeof name !== 'string' || !role) return
+				onSave({ ...employee, name, role })
+			}}
+			className="space-y-4"
+		>
 			<div>
 				<label htmlFor="employee-name" className="mb-1 block text-sm font-medium">
 					Name
@@ -19,6 +37,7 @@ export const UncontrolledForm = ({ employee, nameInputRef }: UncontrolledFormPro
 					id="employee-name"
 					name="name"
 					type="text"
+					required
 					defaultValue={employee.name}
 					className="w-full rounded border border-border bg-background px-3 py-2"
 				/>
@@ -39,6 +58,15 @@ export const UncontrolledForm = ({ employee, nameInputRef }: UncontrolledFormPro
 						</option>
 					))}
 				</select>
+			</div>
+			<div>
+				<button
+					type="submit"
+					disabled={saveStatus === 'saving'}
+					className="rounded border border-border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+				>
+					{saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved' : 'Save'}
+				</button>
 			</div>
 		</form>
 	)
