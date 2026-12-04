@@ -14,8 +14,10 @@
 	margin: 0 auto;
 }
 
-.employees-page h1 {
+.employees-page header {
 	text-align: center;
+	font-size: 1.4em;
+	font-weight: bold;
 }
 
 .employees-list {

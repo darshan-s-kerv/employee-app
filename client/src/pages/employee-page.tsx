@@ -3,12 +3,16 @@ import { EmployeesList } from '@/components/employees-list'
 import { Loading } from '@/components/loading'
 import { useEmployees } from '@/hooks/useEmployees'
 
+const Header = () => {
+	return <header>Employees</header>
+}
+
 export const EmployeePage = () => {
 	const { employees, loading, error, filter, setFilter } = useEmployees()
 
 	return (
 		<div className="employees-page">
-			<h1>Employees</h1>
+			<Header />
 			<EmployeesFilter filter={filter} onFilterChange={setFilter} />
 			<div>
 				{loading ? (
