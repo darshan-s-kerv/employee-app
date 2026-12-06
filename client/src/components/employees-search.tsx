@@ -1,3 +1,5 @@
+import { Input } from './ui/input'
+
 interface EmployeesSearchProps {
 	search: string
 	onSearchChange: (search: string) => void
@@ -5,15 +7,13 @@ interface EmployeesSearchProps {
 
 export const EmployeesSearch = ({ search, onSearchChange }: EmployeesSearchProps) => {
 	return (
-		<label className="flex-1">
-			<span className="sr-only">Search employees</span>
-			<input
-				type="search"
-				className="w-full rounded border border-border bg-secondary px-3 text-foreground h-10 text-sm"
-				placeholder="Search employees..."
-				value={search}
-				onChange={(event) => onSearchChange(event.target.value)}
-			/>
-		</label>
+		<Input
+			type="search"
+			placeholder="Search employees..."
+			id="employee-search"
+			value={search}
+			onChange={(e) => onSearchChange(e.target.value)}
+			className="flex-1"
+		/>
 	)
 }

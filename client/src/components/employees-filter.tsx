@@ -1,5 +1,6 @@
 import { EMPLOYEES_LIST_FILTERS } from '@/constants'
 import type { EmployeesListFilter } from '@/types'
+import { Select } from './ui/select'
 
 interface EmployeesFilterProps {
 	filter: EmployeesListFilter
@@ -8,18 +9,12 @@ interface EmployeesFilterProps {
 
 export const EmployeesFilter = ({ filter, onFilterChange }: EmployeesFilterProps) => {
 	return (
-		<label>
-			<select
-				className="rounded border border-border bg-secondary px-3 h-10 text-sm"
-				value={filter}
-				onChange={(e) => onFilterChange(e.target.value as EmployeesListFilter)}
-			>
-				{EMPLOYEES_LIST_FILTERS.map((filter) => (
-					<option key={filter} value={filter}>
-						{filter}
-					</option>
-				))}
-			</select>
-		</label>
+		<Select value={filter} onChange={(e) => onFilterChange(e.target.value as EmployeesListFilter)}>
+			{EMPLOYEES_LIST_FILTERS.map((filter) => (
+				<option key={filter} value={filter}>
+					{filter}
+				</option>
+			))}
+		</Select>
 	)
 }

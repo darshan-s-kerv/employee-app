@@ -33,8 +33,6 @@ export const EmployeeEditModal = ({
 		>
 			<div
 				role="dialog"
-				aria-modal="true"
-				aria-labelledby="employee-details-title"
 				className="w-full max-w-sm rounded-lg bg-card p-4 text-foreground shadow-lg border-border border space-y-4"
 				onClick={(e) => {
 					e.stopPropagation()

@@ -8,8 +8,7 @@ interface EmployeeCardProps {
 
 export const EmployeeCard = memo(({ employee, onSelect }: EmployeeCardProps) => {
 	return (
-		<button
-			type="button"
+		<div
 			onClick={() => onSelect(employee)}
 			className="w-full cursor-pointer rounded-lg border bg-card text-card-foreground p-4 flex items-center justify-between"
 		>
@@ -17,6 +16,6 @@ export const EmployeeCard = memo(({ employee, onSelect }: EmployeeCardProps) => 
 			<span className="text-xs text-accent-foreground bg-accent p-1 px-2 rounded-lg">
 				{employee.role}
 			</span>
-		</button>
+		</div>
 	)
 })

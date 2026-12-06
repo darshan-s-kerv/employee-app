@@ -1,6 +1,9 @@
 import type { ChangeEvent, Ref } from 'react'
 import { EMPLOYEE_ROLES } from '@/constants'
 import type { Employee } from '@/types'
+import { Input } from './ui/input'
+import { Select } from './ui/select'
+import { Button } from './ui/button'
 
 interface ControlledFormProps {
 	employee: Employee
@@ -25,47 +28,32 @@ export const ControlledForm = ({
 			}}
 			className="space-y-4"
 		>
-			<div>
-				<label htmlFor="employee-name" className="mb-1 block text-sm font-medium">
-					Name
-				</label>
-				<input
-					ref={nameInputRef}
-					id="employee-name"
-					name="name"
-					type="text"
-					required
-					value={employee.name}
-					onChange={onInputChange}
-					className="w-full rounded border border-border bg-background px-3 py-2"
-				/>
-			</div>
-			<div>
-				<label htmlFor="employee-role" className="mb-1 block text-sm font-medium">
-					Role
-				</label>
-				<select
-					id="employee-role"
-					name="role"
-					value={employee.role}
-					onChange={onInputChange}
-					className="w-full rounded border border-border bg-background px-3 py-2"
-				>
-					{EMPLOYEE_ROLES.map((employeeRole) => (
-						<option key={employeeRole} value={employeeRole}>
-							{employeeRole}
-						</option>
-					))}
-				</select>
-			</div>
-			<div>
-				<button
-					type="submit"
-					disabled={saveStatus === 'saving'}
-					className="rounded border border-border px-3 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-				>
+			<Input
+				placeholder="Enter employee name"
+				id="employee-name"
+				label="Employee name"
+				onChange={onInputChange}
+				name="name"
+				value={employee.name}
+				ref={nameInputRef}
+			/>
+			<Select
+				id="employee-role"
+				name="role"
+				label="Role"
+				value={employee.role}
+				onChange={onInputChange}
+			>
+				{EMPLOYEE_ROLES.map((employeeRole) => (
+					<option key={employeeRole} value={employeeRole}>
+						{employeeRole}
+					</option>
+				))}
+			</Select>
+			<div className="flex items-center justify-end">
+				<Button type="submit" disabled={saveStatus === 'saving'}>
 					{saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved' : 'Save'}
-				</button>
+				</Button>
 			</div>
 		</form>
 	)
