@@ -1,6 +1,5 @@
 import { EmployeeCard } from './employee-card'
-import { EMPLOYEE_ROLES } from '@/constants'
-import type { Employee } from '@/types'
+import type { Employee, EmployeeRole } from '@/types'
 import { Loading } from './loading'
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import type { ChangeEvent } from 'react'
@@ -67,17 +66,14 @@ export const EmployeesList = ({
 		setEditingEmployee((currentEmployee) => {
 			if (!currentEmployee) return currentEmployee
 			if (name === 'name') return { ...currentEmployee, name: value }
-			if (name === 'role') {
-				const role = EMPLOYEE_ROLES.find((employeeRole) => employeeRole === value)
-				if (role) return { ...currentEmployee, role }
-			}
+			if (name === 'role') return { ...currentEmployee, role: value as EmployeeRole }
 			return currentEmployee
 		})
 	}
 
-	function onSave(employee: Employee) {
-		onEmployeeUpdate(employee)
-		setEditingEmployee(employee)
+	function onSave(editingEmployee: Employee) {
+		onEmployeeUpdate(editingEmployee)
+		setEditingEmployee(editingEmployee)
 		dispatchSaveStatus('start')
 	}
 
@@ -100,8 +96,8 @@ export const EmployeesList = ({
 			)}
 			{isOpen && editingEmployee && (
 				<EmployeeEditModal
-					employee={editingEmployee}
-					onClose={onModalClose}
+					editingEmployee={editingEmployee}
+					onModalClose={onModalClose}
 					onInputChange={onInputChange}
 					onSave={onSave}
 					saveStatus={saveStatus}

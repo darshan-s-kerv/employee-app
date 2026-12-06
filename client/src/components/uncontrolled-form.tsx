@@ -4,16 +4,17 @@ import type { Employee } from '@/types'
 import { Input } from './ui/input'
 import { Select } from './ui/select'
 import { Button } from './ui/button'
+import { ModalFooter } from './ui/modal'
 
 interface UncontrolledFormProps {
-	employee: Employee
+	editingEmployee: Employee
 	nameInputRef: Ref<HTMLInputElement>
 	onSave: (employee: Employee) => void
 	saveStatus: 'idle' | 'saving' | 'saved'
 }
 
 export const UncontrolledForm = ({
-	employee,
+	editingEmployee,
 	nameInputRef,
 	onSave,
 	saveStatus
@@ -27,7 +28,7 @@ export const UncontrolledForm = ({
 				const role = EMPLOYEE_ROLES.find((employeeRole) => employeeRole === formData.get('role'))
 
 				if (typeof name !== 'string' || !role) return
-				onSave({ ...employee, name, role })
+				onSave({ ...editingEmployee, name, role })
 			}}
 			className="space-y-4"
 		>
@@ -38,20 +39,20 @@ export const UncontrolledForm = ({
 				type="text"
 				required
 				ref={nameInputRef}
-				defaultValue={employee.name}
+				defaultValue={editingEmployee.name}
 			/>
-			<Select id="employee-role" label="Role" name="role" defaultValue={employee.role}>
+			<Select id="employee-role" label="Role" name="role" defaultValue={editingEmployee.role}>
 				{EMPLOYEE_ROLES.map((employeeRole) => (
 					<option key={employeeRole} value={employeeRole}>
 						{employeeRole}
 					</option>
 				))}
 			</Select>
-			<div className="flex items-center justify-end">
+			<ModalFooter>
 				<Button type="submit" disabled={saveStatus === 'saving'}>
 					{saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved' : 'Save'}
 				</Button>
-			</div>
+			</ModalFooter>
 		</form>
 	)
 }
