@@ -28,20 +28,20 @@ export const EmployeeEditModal = ({
 
 	return (
 		<div
-			className="fixed inset-0 z-10 flex items-center justify-center bg-background/40 p-4"
+			className="fixed inset-0 z-10 flex items-center justify-center bg-background/50 backdrop-blur-xs p-4"
 			onClick={onClose}
 		>
 			<div
 				role="dialog"
 				aria-modal="true"
 				aria-labelledby="employee-details-title"
-				className="w-full max-w-sm rounded-lg bg-background p-6 text-foreground shadow-lg border-border border space-y-4"
+				className="w-full max-w-sm rounded-lg bg-card p-4 text-foreground shadow-lg border-border border space-y-4"
 				onClick={(e) => {
 					e.stopPropagation()
 				}}
 			>
 				<div className="flex items-center justify-between">
-					<h2 id="employee-details-title" className="text-lg font-semibold">
+					<h2 id="employee-details-title" className="font-semibold">
 						Edit employee
 					</h2>
 					<button

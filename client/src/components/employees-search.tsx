@@ -9,7 +9,7 @@ export const EmployeesSearch = ({ search, onSearchChange }: EmployeesSearchProps
 			<span className="sr-only">Search employees</span>
 			<input
 				type="search"
-				className="w-full rounded border border-border bg-secondary px-3 text-foreground h-10"
+				className="w-full rounded border border-border bg-secondary px-3 text-foreground h-10 text-sm"
 				placeholder="Search employees..."
 				value={search}
 				onChange={(event) => onSearchChange(event.target.value)}

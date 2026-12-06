@@ -11,10 +11,12 @@ export const EmployeeCard = memo(({ employee, onSelect }: EmployeeCardProps) => 
 		<button
 			type="button"
 			onClick={() => onSelect(employee)}
-			className="w-full cursor-pointer rounded border border-border bg-background text-foreground p-4 text-left"
+			className="w-full cursor-pointer rounded-lg border bg-card text-card-foreground p-4 flex items-center justify-between"
 		>
-			<span className="block font-semibold">{employee.name}</span>
-			<span className="text-sm text-gray-600">{employee.role}</span>
+			<span className="font-semibold">{employee.name}</span>
+			<span className="text-xs text-accent-foreground bg-accent p-1 px-2 rounded-lg">
+				{employee.role}
+			</span>
 		</button>
 	)
 })
