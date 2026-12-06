@@ -6,14 +6,11 @@ interface EmployeesFilterProps {
 	onFilterChange: (filter: EmployeesListFilter) => void
 }
 
-export const EmployeesFilter = ({
-	filter,
-	onFilterChange
-}: EmployeesFilterProps) => {
+export const EmployeesFilter = ({ filter, onFilterChange }: EmployeesFilterProps) => {
 	return (
 		<label>
 			<select
-				className="rounded border border-border bg-secondary px-3 py-2"
+				className="rounded border border-border bg-secondary px-3 h-10"
 				value={filter}
 				onChange={(e) => onFilterChange(e.target.value as EmployeesListFilter)}
 			>
