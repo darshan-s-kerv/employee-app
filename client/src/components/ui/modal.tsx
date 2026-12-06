@@ -36,7 +36,3 @@ export const ModalHeader = ({ children, className, ...props }: ComponentProps<'d
 export const ModalBody = ({ children, ...props }: ComponentProps<'div'>) => {
 	return <div {...props}>{children}</div>
 }
-
-export const ModalFooter = ({ className, children }: ComponentProps<'div'>) => {
-	return <div className={cn('flex items-center justify-end', className)}>{children}</div>
-}

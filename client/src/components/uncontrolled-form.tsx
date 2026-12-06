@@ -4,7 +4,6 @@ import type { Employee } from '@/types'
 import { Input } from './ui/input'
 import { Select } from './ui/select'
 import { Button } from './ui/button'
-import { ModalFooter } from './ui/modal'
 
 interface UncontrolledFormProps {
 	editingEmployee: Employee
@@ -48,11 +47,11 @@ export const UncontrolledForm = ({
 					</option>
 				))}
 			</Select>
-			<ModalFooter>
+			<div className="flex items-center justify-end">
 				<Button type="submit" disabled={saveStatus === 'saving'}>
 					{saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved' : 'Save'}
 				</Button>
-			</ModalFooter>
+			</div>
 		</form>
 	)
 }
