@@ -76,23 +76,31 @@ export const EmployeesList = ({
 		dispatchSaveStatus('start')
 	}
 
+	let content
+
+	if (loading) {
+		content = <Loading />
+	} else if (error) {
+		content = (
+			<p role="alert" className="text-sm text-destructive">
+				{error}
+			</p>
+		)
+	} else if (employees.length === 0) {
+		content = <p className="text-sm text-foreground text-center">No employees!</p>
+	} else {
+		content = (
+			<div className="grid grid-cols-2 gap-4">
+				{employees.map((employee) => (
+					<EmployeeCard key={employee.id} employee={employee} onSelect={onSelect} />
+				))}
+			</div>
+		)
+	}
+
 	return (
 		<div>
-			{loading ? (
-				<Loading />
-			) : error ? (
-				<p role="alert" className="text-sm text-destructive">
-					{error}
-				</p>
-			) : employees.length === 0 ? (
-				<p className="text-sm text-foreground text-center">No employees!</p>
-			) : (
-				<div className="grid grid-cols-2 gap-4">
-					{employees.map((employee) => (
-						<EmployeeCard key={employee.id} employee={employee} onSelect={onSelect} />
-					))}
-				</div>
-			)}
+			{content}
 			{isOpen && editingEmployee && (
 				<EmployeeEditModal
 					editingEmployee={editingEmployee}
