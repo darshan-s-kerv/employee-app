@@ -66,7 +66,7 @@ export const ControlledForm = ({
 			</Select>
 			<div className="flex items-center justify-end">
 				<Button type="submit" disabled={saveStatus === 'saving' || Boolean(error)}>
-					{saveStatus === 'saving' ? 'Saving...' : saveStatus === 'saved' ? 'Saved' : 'Save'}
+					{saveStatus === 'saving' ? 'Saving...' : 'Save'}
 				</Button>
 			</div>
 		</form>
