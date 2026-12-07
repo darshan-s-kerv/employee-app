@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux'
 import type { AppDispatch, RootState } from '@/store'
-import { signInAction, signOutAction } from '../authSlice'
+import { signInAction, signOutAction } from '../auth-slice'
 
 export const useAuth = () => {
 	const dispatch = useDispatch<AppDispatch>()
