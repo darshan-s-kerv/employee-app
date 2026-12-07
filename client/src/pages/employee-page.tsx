@@ -7,7 +7,9 @@ import { useEmployees } from '@/hooks/useEmployees'
 const Header = () => {
 	return (
 		<header className="h-12 flex items-center justify-between bg-background border-b border-border px-4">
-			<div className="header-left">Team directory</div>
+			<div className="header-left">
+				<a href="/">Team directory</a>
+			</div>
 			<div className="header-right">
 				<ModeToggle />
 			</div>
