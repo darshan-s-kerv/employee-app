@@ -8,15 +8,10 @@ const App = () => {
 	return (
 		<Routes>
 			<Route path="/" element={<RootLayout />}>
-				<Route path="/" element={<HomePage />} />
-				<Route
-					path="/employees"
-					element={
-						<ProtectedRoute>
-							<EmployeesPage />
-						</ProtectedRoute>
-					}
-				/>
+				<Route index element={<HomePage />} />
+				<Route path="employees" element={<ProtectedRoute />}>
+					<Route index element={<EmployeesPage />} />
+				</Route>
 			</Route>
 		</Routes>
 	)

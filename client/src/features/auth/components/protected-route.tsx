@@ -1,11 +1,10 @@
-import type { ReactNode } from 'react'
 import { useAuth } from '../hooks/useAuth'
-import { Navigate } from 'react-router'
+import { Navigate, Outlet } from 'react-router'
 
-export const ProtectedRoute = ({ children }: { children: ReactNode }) => {
+export const ProtectedRoute = () => {
 	const { isAuthenticated } = useAuth()
 
 	if (!isAuthenticated) return <Navigate to="/" replace />
 
-	return <>{children}</>
+	return <Outlet />
 }
