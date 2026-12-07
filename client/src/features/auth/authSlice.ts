@@ -5,7 +5,7 @@ type AuthState = {
 }
 
 const initialState: AuthState = {
-	isAuthenticated: false
+	isAuthenticated: localStorage.getItem('isAuthenticated') === 'true'
 }
 
 const authSlice = createSlice({
@@ -14,9 +14,11 @@ const authSlice = createSlice({
 	reducers: {
 		signIn(state) {
 			state.isAuthenticated = true
+			localStorage.setItem('isAuthenticated', 'true')
 		},
 		signOut(state) {
 			state.isAuthenticated = false
+			localStorage.removeItem('isAuthenticated')
 		}
 	}
 })
