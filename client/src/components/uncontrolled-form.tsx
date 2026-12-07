@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
 import { EMPLOYEE_ROLES } from '@/constants'
-import type { Employee } from '@/types'
+import type { Employee, EmployeeRole } from '@/types'
 import { Input } from './ui/input'
 import { Select } from './ui/select'
 import { Button } from './ui/button'
@@ -24,8 +24,7 @@ export const UncontrolledForm = ({
 				event.preventDefault()
 				const formData = new FormData(event.currentTarget)
 				const name = formData.get('name')
-				const role = EMPLOYEE_ROLES.find((employeeRole) => employeeRole === formData.get('role'))
-
+				const role = formData.get('role') as EmployeeRole
 				if (typeof name !== 'string' || !role) return
 				onSave({ ...editingEmployee, name, role })
 			}}
