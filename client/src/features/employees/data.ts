@@ -35,3 +35,7 @@ export function getEmployees(): Promise<Employee[]> {
 		}, 2000)
 	})
 }
+
+export function getEmployee(id: string): Employee | undefined {
+	return employees.find((e) => e.id === id)
+}
