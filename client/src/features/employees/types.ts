@@ -1,4 +1,4 @@
-import type { EMPLOYEE_ROLES, EMPLOYEES_LIST_FILTERS } from '@/constants'
+import type { EMPLOYEE_ROLES, EMPLOYEES_LIST_FILTERS } from './constants'
 
 export type Theme = 'dark' | 'light' | 'system'
 

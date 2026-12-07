@@ -1,9 +1,9 @@
 import { useEffect, useState, type ChangeEvent, type Ref } from 'react'
-import { EMPLOYEE_ROLES } from '@/constants'
-import type { Employee } from '@/types'
-import { Input } from './ui/input'
-import { Select } from './ui/select'
-import { Button } from './ui/button'
+import { EMPLOYEE_ROLES } from '../constants'
+import type { Employee } from '../types'
+import { Input } from '@/components/ui/input'
+import { Select } from '@/components/ui/select'
+import { Button } from '@/components/ui/button'
 
 interface ControlledFormProps {
 	editingEmployee: Employee

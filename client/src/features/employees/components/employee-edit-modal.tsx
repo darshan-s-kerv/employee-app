@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 import type { ChangeEvent } from 'react'
-import type { Employee } from '@/types'
+import type { Employee } from '../types'
 import { ControlledForm } from './controlled-form'
 import { UncontrolledForm } from './uncontrolled-form'
-import { Modal, ModalBody, ModalHeader } from './ui/modal'
+import { Modal, ModalBody, ModalHeader } from '@/components/ui/modal'
 
 interface EmployeeDetailsModalProps {
 	editingEmployee: Employee

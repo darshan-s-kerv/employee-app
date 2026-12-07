@@ -1,6 +1,6 @@
-import { EMPLOYEES_LIST_FILTERS } from '@/constants'
-import type { EmployeesListFilter } from '@/types'
-import { Select } from './ui/select'
+import { EMPLOYEES_LIST_FILTERS } from '../constants'
+import type { EmployeesListFilter } from '../types'
+import { Select } from '@/components/ui/select'
 
 interface EmployeesFilterProps {
 	filter: EmployeesListFilter

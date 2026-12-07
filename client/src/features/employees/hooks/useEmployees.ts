@@ -1,5 +1,5 @@
-import { getEmployees } from '@/data'
-import type { Employee, EmployeesListFilter } from '@/types'
+import { getEmployees } from '../data'
+import type { Employee, EmployeesListFilter } from '../types'
 import { useEffect, useMemo, useState } from 'react'
 
 export const useEmployees = () => {

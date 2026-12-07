@@ -1,7 +1,7 @@
-import { EmployeesFilter } from '@/components/employees-filter'
-import { EmployeesList } from '@/components/employees-list'
-import { EmployeesSearch } from '@/components/employees-search'
-import { useEmployees } from '@/hooks/useEmployees'
+import { EmployeesFilter } from '@/features/employees/components/employees-filter'
+import { EmployeesList } from '@/features/employees/components/employees-list'
+import { EmployeesSearch } from '@/features/employees/components/employees-search'
+import { useEmployees } from '@/features/employees/hooks/useEmployees'
 
 export const EmployeesPage = () => {
 	const { employees, updateEmployee, loading, error, filter, setFilter, search, setSearch } =

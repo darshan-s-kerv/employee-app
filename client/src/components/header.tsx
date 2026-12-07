@@ -1,5 +1,5 @@
-import { ModeToggle } from '@/components/theme-toggle'
-import { Brand } from '@/components/layout/brand'
+import { ModeToggle } from '@/features/theme/components/mode-toggle'
+import { Brand } from '@/components/brand'
 
 export const Header = () => {
 	return (

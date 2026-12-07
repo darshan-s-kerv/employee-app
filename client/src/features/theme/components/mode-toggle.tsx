@@ -1,6 +1,6 @@
-import { useTheme } from '@/components/theme-provider'
-import { Select } from './ui/select'
+import { Select } from '@/components/ui/select'
 import type { Theme } from '@/types'
+import { useTheme } from '../hooks/useTheme'
 
 export function ModeToggle() {
 	const { theme, setTheme } = useTheme()

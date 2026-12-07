@@ -1,6 +1,6 @@
 import { EmployeeCard } from './employee-card'
-import type { Employee, EmployeeRole } from '@/types'
-import { Loading } from './loading'
+import type { Employee, EmployeeRole } from '../types'
+import { Loading } from '@/components/loading'
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { EmployeeEditModal } from './employee-edit-modal'
