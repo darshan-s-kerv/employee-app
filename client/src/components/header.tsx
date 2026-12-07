@@ -9,7 +9,7 @@ interface HeaderProps {
 
 export const Header = ({ isAuthenticated }: HeaderProps) => {
 	return (
-		<header className="h-12 flex items-center justify-between bg-background border-b border-border px-4">
+		<header className="h-(--header) flex items-center justify-between bg-background border-b border-border px-4">
 			<div className="header-left">
 				<Brand />
 			</div>
