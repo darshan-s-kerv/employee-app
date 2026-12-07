@@ -12,16 +12,16 @@ const authSlice = createSlice({
 	name: 'auth',
 	initialState,
 	reducers: {
-		signIn(state) {
+		signInAction(state) {
 			state.isAuthenticated = true
 			localStorage.setItem('isAuthenticated', 'true')
 		},
-		signOut(state) {
+		signOutAction(state) {
 			state.isAuthenticated = false
 			localStorage.removeItem('isAuthenticated')
 		}
 	}
 })
 
-export const { signIn, signOut } = authSlice.actions
+export const { signInAction, signOutAction } = authSlice.actions
 export default authSlice.reducer
