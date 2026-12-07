@@ -73,7 +73,6 @@ export const EmployeesList = ({
 
 	function onSave(editingEmployee: Employee) {
 		onEmployeeUpdate(editingEmployee)
-		setEditingEmployee(editingEmployee)
 		dispatchSaveStatus('start')
 	}
 
