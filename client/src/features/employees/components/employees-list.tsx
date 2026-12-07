@@ -4,7 +4,7 @@ import { Loading } from '@/components/loading'
 import { useCallback, useEffect, useReducer, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { EmployeeEditModal } from './employee-edit-modal'
-import { useDisclosure } from '@/hooks/useDisclosure'
+import { useDisclosure } from '@/hooks/use-disclosure'
 
 type SaveStatus = 'idle' | 'saving' | 'saved'
 type SaveStatusAction = 'start' | 'complete' | 'reset'

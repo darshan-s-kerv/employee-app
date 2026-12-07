@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { useAuth } from '../hooks/useAuth'
+import { useAuth } from '../hooks/use-auth'
 import { useNavigate } from 'react-router'
 
 export const SignInButton = ({ children }: { children?: string }) => {
