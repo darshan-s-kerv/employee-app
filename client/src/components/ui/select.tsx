@@ -1,4 +1,3 @@
-import { cn } from '@/lib/cn'
 import type { ComponentProps } from 'react'
 
 interface SelectProps extends ComponentProps<'select'> {
@@ -16,7 +15,7 @@ export const Select = ({
 	...props
 }: SelectProps) => {
 	return (
-		<div>
+		<div className={className}>
 			{label && (
 				<label className="text-xs text-foreground/80" htmlFor={id}>
 					{label}
@@ -27,10 +26,7 @@ export const Select = ({
 				id={id}
 				value={value}
 				defaultValue={defaultValue}
-				className={cn(
-					`text-sm w-full rounded-md px-2 h-8 border cursor-pointer [&_option]:bg-background [&_option]:text-foreground`,
-					className
-				)}
+				className="text-sm w-full rounded-md px-2 h-8 border cursor-pointer [&_option]:bg-background [&_option]:text-foreground"
 				{...props}
 			>
 				{children}

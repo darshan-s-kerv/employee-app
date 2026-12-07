@@ -6,7 +6,13 @@ export function ModeToggle() {
 	const { theme, setTheme } = useTheme()
 
 	return (
-		<Select value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
+		<Select
+			id="mode-toggle"
+			value={theme}
+			onChange={(e) => setTheme(e.target.value as Theme)}
+			label="Mode toggle"
+			className="[&_label]:sr-only"
+		>
 			<option value="light">Light</option>
 			<option value="dark">Dark</option>
 			<option value="system">System</option>

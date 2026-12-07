@@ -4,10 +4,10 @@ export const HomePage = () => {
 	return (
 		<main className="h-[calc(100vh-var(--header))] flex items-center justify-center">
 			<div className="flex flex-col gap-4 items-center">
-				<div className="flex flex-col text-center text-3xl">
+				<h1 className="flex flex-col text-center text-3xl">
 					<span>Welcome to</span>
 					<span className="text-primary">Team directory</span>
-				</div>
+				</h1>
 				<div>
 					<SignInButton>Sign in to continue</SignInButton>
 				</div>

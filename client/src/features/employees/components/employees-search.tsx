@@ -13,7 +13,8 @@ export const EmployeesSearch = ({ search, onSearchChange }: EmployeesSearchProps
 			id="employee-search"
 			value={search}
 			onChange={(e) => onSearchChange(e.target.value)}
-			className="flex-1"
+			className="flex-1 [&_label]:sr-only"
+			label="Search"
 		/>
 	)
 }

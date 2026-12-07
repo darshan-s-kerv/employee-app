@@ -19,10 +19,13 @@ export const EmployeeCard = memo(({ employee, onSelect }: EmployeeCardProps) => 
 				<span className="text-xs text-accent-foreground bg-accent p-1 px-2 rounded-lg">
 					{employee.role}
 				</span>
-				<Link to={employee.id} title="See employee details" onClick={(e) => e.stopPropagation()}>
-					<button className="bg-accent p-2 rounded-full">
-						<ExternalLink className="size-3" />
-					</button>
+				<Link
+					to={employee.id}
+					title="See employee details"
+					onClick={(e) => e.stopPropagation()}
+					className="bg-accent p-2 rounded-full"
+				>
+					<ExternalLink className="size-3" />
 				</Link>
 			</div>
 		</div>

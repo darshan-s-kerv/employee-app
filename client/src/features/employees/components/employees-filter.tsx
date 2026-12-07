@@ -9,7 +9,13 @@ interface EmployeesFilterProps {
 
 export const EmployeesFilter = ({ filter, onFilterChange }: EmployeesFilterProps) => {
 	return (
-		<Select value={filter} onChange={(e) => onFilterChange(e.target.value as EmployeesListFilter)}>
+		<Select
+			value={filter}
+			id="employees-filter"
+			onChange={(e) => onFilterChange(e.target.value as EmployeesListFilter)}
+			label="Employees filter"
+			className="[&_label]:sr-only"
+		>
 			{EMPLOYEES_LIST_FILTERS.map((filter) => (
 				<option key={filter} value={filter}>
 					{filter}

@@ -10,6 +10,7 @@ export const EmployeesPage = () => {
 	return (
 		<main className="bg-background">
 			<div className="mx-auto max-w-3xl py-4 flex flex-col gap-4">
+				<h1 className="text-center font-bold">Employees</h1>
 				<div className="flex items-center gap-2">
 					<EmployeesSearch search={search} onSearchChange={setSearch} />
 					<EmployeesFilter filter={filter} onFilterChange={setFilter} />
