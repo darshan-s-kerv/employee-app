@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button'
+import { SignInButton } from '@/features/auth/components/sign-in-button'
 
 export const HomePage = () => {
 	return (
@@ -9,7 +9,7 @@ export const HomePage = () => {
 					<span className="text-primary">Team directory</span>
 				</div>
 				<div>
-					<Button>Sign in to continue</Button>
+					<SignInButton>Sign in to continue</SignInButton>
 				</div>
 			</div>
 		</main>

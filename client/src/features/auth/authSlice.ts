@@ -12,9 +12,6 @@ const authSlice = createSlice({
 	name: 'auth',
 	initialState,
 	reducers: {
-		toggleAuthentication(state) {
-			state.isAuthenticated = !state.isAuthenticated
-		},
 		signIn(state) {
 			state.isAuthenticated = true
 		},
@@ -24,5 +21,5 @@ const authSlice = createSlice({
 	}
 })
 
-export const { toggleAuthentication, signIn, signOut } = authSlice.actions
+export const { signIn, signOut } = authSlice.actions
 export default authSlice.reducer
