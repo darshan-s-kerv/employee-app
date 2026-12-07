@@ -1,11 +1,7 @@
 import { cn } from '@/lib/cn'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 
-interface ButtonProps extends ComponentProps<'button'> {
-	children: ReactNode
-}
-
-export const Button = ({ ref, children, className, ...props }: ButtonProps) => {
+export const Button = ({ ref, children, className, ...props }: ComponentProps<'button'>) => {
 	return (
 		<button
 			ref={ref}

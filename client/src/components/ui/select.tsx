@@ -1,8 +1,7 @@
 import { cn } from '@/lib/cn'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ComponentProps } from 'react'
 
 interface SelectProps extends ComponentProps<'select'> {
-	children: ReactNode
 	label?: string
 }
 
