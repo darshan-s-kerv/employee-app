@@ -1,23 +1,9 @@
 import { EmployeesFilter } from '@/components/employees-filter'
 import { EmployeesList } from '@/components/employees-list'
 import { EmployeesSearch } from '@/components/employees-search'
-import { ModeToggle } from '@/components/theme-toggle'
 import { useEmployees } from '@/hooks/useEmployees'
 
-const Header = () => {
-	return (
-		<header className="h-12 flex items-center justify-between bg-background border-b border-border px-4">
-			<div className="header-left">
-				<a href="/">Team directory</a>
-			</div>
-			<div className="header-right">
-				<ModeToggle />
-			</div>
-		</header>
-	)
-}
-
-const Main = () => {
+export const EmployeesPage = () => {
 	const { employees, updateEmployee, loading, error, filter, setFilter, search, setSearch } =
 		useEmployees()
 
@@ -36,14 +22,5 @@ const Main = () => {
 				/>
 			</div>
 		</main>
-	)
-}
-
-export const EmployeePage = () => {
-	return (
-		<>
-			<Header />
-			<Main />
-		</>
 	)
 }

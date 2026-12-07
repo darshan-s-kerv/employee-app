@@ -1,11 +1,16 @@
-import { ThemeProvider } from './components/theme-provider'
-import { EmployeePage } from './pages/employee-page'
+import { Route, Routes } from 'react-router'
+import { EmployeesPage } from './pages/employees-page'
+import { RootLayout } from './components/layout/root-layout'
+import { HomePage } from './pages/home-page'
 
 const App = () => {
 	return (
-		<ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-			<EmployeePage />
-		</ThemeProvider>
+		<Routes>
+			<Route path="/" element={<RootLayout />}>
+				<Route path="/" element={<HomePage />} />
+				<Route path="/employees" element={<EmployeesPage />} />
+			</Route>
+		</Routes>
 	)
 }
 
