@@ -5,10 +5,6 @@ import { useParams } from 'react-router'
 export const EmployeeDetailsPage = () => {
 	const { id } = useParams<{ id: string }>()
 
-	if (!id) {
-		return <NotFound>Employee not found</NotFound>
-	}
-
 	const employee = getEmployee(id)
 
 	if (!employee) {

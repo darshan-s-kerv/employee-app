@@ -36,6 +36,6 @@ export function getEmployees(): Promise<Employee[]> {
 	})
 }
 
-export function getEmployee(id: string): Employee | undefined {
+export function getEmployee(id: string | undefined): Employee | undefined {
 	return employees.find((e) => e.id === id)
 }
